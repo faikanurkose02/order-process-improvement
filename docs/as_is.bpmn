@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_AS_IS" targetNamespace="https://example.org/portfolio/order">
+  <bpmn:process id="Process_AS_IS" isExecutable="false">
+    <bpmn:startEvent id="start" name="Start">
+      <bpmn:outgoing>Flow_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="entry" name="Manual entry">
+      <bpmn:incoming>Flow_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="validate" name="Manual validation">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g1" name="Address valid?">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="correct" name="Correct address">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="queue" name="Manual queue">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="stock" name="Manual stock check">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g2" name="Stock available?">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="wait" name="Queue backorder">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="pick" name="Pick and pack">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="dispatch" name="Manual confirmation">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="end" name="End">
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="start" targetRef="entry" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="entry" targetRef="validate" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="validate" targetRef="g1" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="g1" targetRef="queue" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="g1" targetRef="correct" name="No" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="correct" targetRef="queue" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="queue" targetRef="stock" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="stock" targetRef="g2" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="g2" targetRef="pick" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="g2" targetRef="wait" name="No" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="wait" targetRef="pick" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="pick" targetRef="dispatch" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="dispatch" targetRef="end" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_AS_IS">
+    <bpmndi:BPMNPlane id="Plane_AS_IS" bpmnElement="Process_AS_IS">
+      <bpmndi:BPMNShape id="Shape_start" bpmnElement="start">
+        <dc:Bounds x="35" y="145" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_entry" bpmnElement="entry">
+        <dc:Bounds x="110" y="120" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_validate" bpmnElement="validate">
+        <dc:Bounds x="275" y="120" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_g1" bpmnElement="g1">
+        <dc:Bounds x="440" y="135" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_correct" bpmnElement="correct">
+        <dc:Bounds x="515" y="245" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_queue" bpmnElement="queue">
+        <dc:Bounds x="555" y="120" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_stock" bpmnElement="stock">
+        <dc:Bounds x="720" y="120" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_g2" bpmnElement="g2">
+        <dc:Bounds x="885" y="135" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_wait" bpmnElement="wait">
+        <dc:Bounds x="960" y="245" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_pick" bpmnElement="pick">
+        <dc:Bounds x="1000" y="120" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_dispatch" bpmnElement="dispatch">
+        <dc:Bounds x="1165" y="120" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end" bpmnElement="end">
+        <dc:Bounds x="1330" y="142" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_0" bpmnElement="Flow_0">
+        <di:waypoint x="71" y="163.0" />
+        <di:waypoint x="110" y="160.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_1" bpmnElement="Flow_1">
+        <di:waypoint x="230" y="160.0" />
+        <di:waypoint x="275" y="160.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_2" bpmnElement="Flow_2">
+        <di:waypoint x="395" y="160.0" />
+        <di:waypoint x="440" y="160.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_3" bpmnElement="Flow_3">
+        <di:waypoint x="490" y="160.0" />
+        <di:waypoint x="555" y="160.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_4" bpmnElement="Flow_4">
+        <di:waypoint x="465.0" y="185" />
+        <di:waypoint x="465.0" y="285.0" />
+        <di:waypoint x="515" y="285.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_5" bpmnElement="Flow_5">
+        <di:waypoint x="580.0" y="245" />
+        <di:waypoint x="580.0" y="200" />
+        <di:waypoint x="615.0" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_6" bpmnElement="Flow_6">
+        <di:waypoint x="675" y="160.0" />
+        <di:waypoint x="720" y="160.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_7" bpmnElement="Flow_7">
+        <di:waypoint x="840" y="160.0" />
+        <di:waypoint x="885" y="160.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_8" bpmnElement="Flow_8">
+        <di:waypoint x="935" y="160.0" />
+        <di:waypoint x="1000" y="160.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_9" bpmnElement="Flow_9">
+        <di:waypoint x="910.0" y="185" />
+        <di:waypoint x="910.0" y="285.0" />
+        <di:waypoint x="960" y="285.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_10" bpmnElement="Flow_10">
+        <di:waypoint x="1025.0" y="245" />
+        <di:waypoint x="1025.0" y="200" />
+        <di:waypoint x="1060.0" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_11" bpmnElement="Flow_11">
+        <di:waypoint x="1120" y="160.0" />
+        <di:waypoint x="1165" y="160.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_12" bpmnElement="Flow_12">
+        <di:waypoint x="1285" y="160.0" />
+        <di:waypoint x="1330" y="160.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

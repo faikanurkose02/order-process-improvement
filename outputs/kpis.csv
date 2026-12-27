@@ -1,0 +1,3 @@
+scenario,orders,mean_cycle_minutes,median_cycle_minutes,p90_cycle_minutes,mean_touch_minutes,sla_120min_pct,stockout_pct
+AS_IS,1000,132.73,88.5,355.62,45.52,83.5,15.3
+TO_BE,1000,84.71,35.99,296.79,23.34,84.7,15.3

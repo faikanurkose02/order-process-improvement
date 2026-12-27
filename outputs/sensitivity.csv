@@ -1,0 +1,6 @@
+queue_reduction_assumption,orders,mean_cycle_minutes,median_cycle_minutes,p90_cycle_minutes,mean_touch_minutes,sla_120min_pct,stockout_pct
+0,1000,110.55,65.35,334.2,23.34,84.7,15.3
+0.25,1000,101.32,54.94,321.55,23.34,84.7,15.3
+0.5,1000,92.09,44.23,308.09,23.34,84.7,15.3
+0.7,1000,84.71,35.99,296.79,23.34,84.7,15.3
+0.9,1000,77.33,27.99,287.02,23.34,84.7,15.3

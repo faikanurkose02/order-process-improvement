@@ -1,0 +1,7 @@
+id,priority,story,acceptance_criterion,owner
+US-01,Must,As operations I want input validation,Invalid addresses enter correction queue,Operations
+US-02,Must,As warehouse I want stock visibility,Out of stock orders cannot be released for picking,Warehouse
+US-03,Must,As a reporting analyst I want timestamps,All core process milestones recorded,Reporting
+US-04,Must,As engineering I want idempotency,Retries do not double-create an order,Engineering
+US-05,Should,As supervisor I want exception ownership,Every exception has an assignee and resolution status,Operations
+US-06,Should,As manager I want SLA reporting,Within 120min orders divided by all accepted orders,Reporting
